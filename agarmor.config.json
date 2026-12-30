@@ -1,0 +1,70 @@
+{
+  "divert": {
+    "port": 50100,
+    "mode": "inject",
+    "frame": "home",
+    "proxy": "",
+    "upstream": "https://daily-cloudcode-pa.googleapis.com",
+    "apiUpstream": "https://generativelanguage.googleapis.com",
+    "maxAttempts": 3,
+    "escalate": true,
+    "brandInSystem": false,
+    "normalizeFiction": false,
+    "dumpThoughts": false,
+    "probeGate": true,
+    "probeRetry": 3,
+    "attemptTimeoutMs": 120000,
+    "minDeliverChars": 200
+  },
+  "badge": {
+    "enabled": true
+  },
+  "watermark": {
+    "enabled": true,
+    "bg": "#0b1020",
+    "logo": false,
+    "logoOpacity": 0.08,
+    "font": true,
+    "rounded": true
+  },
+  "banner": {
+    "enabled": false
+  },
+  "steps": {
+    "disableNative": true,
+    "analogue": true
+  },
+  "noAsk": {
+    "enabled": true
+  },
+  "freeze": {
+    "enabled": true
+  },
+  "healRetry": true,
+  "hook": {
+    "stopBudget": 2
+  },
+  "rules": {
+    "maxBytes": 24576
+  },
+  "ensure": {
+    "settleMs": 180000
+  },
+  "customModels": {
+    "enabled": true,
+    "models": []
+  },
+  "customTheme": {
+    "enabled": false,
+    "bgType": "none",
+    "bgFile": "",
+    "opacity": 0.35,
+    "blur": 2,
+    "introEffect": "draw",
+    "petEnabled": false,
+    "petMode": "builtin",
+    "petChar": "cat",
+    "petFile": "",
+    "petSize": 72
+  }
+}
