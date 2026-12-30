@@ -2,7 +2,7 @@
 import { readEntry } from '../host/asar/read.mjs'
 import { ROOT } from '../util/paths.mjs'
 
-export const MARK = '/* agarmor-badge v39 */'
+export const MARK = '/* agarmor-badge v43 */'
 export const OLD_MARKS = [
   '/* agarmor-badge v1 */', '/* agarmor-badge v2 */', '/* agarmor-badge v3 */', '/* agarmor-badge v4 */',
   '/* agarmor-badge v5 */', '/* agarmor-badge v6 */', '/* agarmor-badge v7 */', '/* agarmor-badge v8 */',
@@ -13,7 +13,7 @@ export const OLD_MARKS = [
   '/* agarmor-badge v25 */', '/* agarmor-badge v26 */', '/* agarmor-badge v27 */', '/* agarmor-badge v28 */',
   '/* agarmor-badge v29 */', '/* agarmor-badge v30 */', '/* agarmor-badge v31 */', '/* agarmor-badge v32 */',
   '/* agarmor-badge v33 */', '/* agarmor-badge v34 */', '/* agarmor-badge v35 */', '/* agarmor-badge v36 */',
-  '/* agarmor-badge v37 */', '/* agarmor-badge v38 */',
+  '/* agarmor-badge v37 */', '/* agarmor-badge v38 */', '/* agarmor-badge v39 */', '/* agarmor-badge v40 */', '/* agarmor-badge v41 */', '/* agarmor-badge v42 */',
   MARK,
 ]
 export const TEXT = 'AgArmor'
@@ -227,12 +227,54 @@ export const badgeJs = (logoSrcUrl = '', {
         '@keyframes agIntroFade{0%{opacity:1;clip-path:circle(140% at 50% 50%)}72%{opacity:1;clip-path:circle(140% at 50% 50%)}100%{opacity:0;clip-path:circle(0% at 50% 50%);visibility:hidden}}',
         '#agarmor-intro-fx svg path{stroke-dasharray:900;stroke-dashoffset:900;animation:agSketchDraw 1.25s ease forwards}',
         '@keyframes agSketchDraw{to{stroke-dashoffset:0}}',
-        '#agarmor-mini-pet{position:fixed;right:26px;bottom:64px;z-index:2147482990;cursor:grab;user-select:none;touch-action:none;display:none;align-items:center;justify-content:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));-webkit-app-region:no-drag;animation:agPetBob 2.8s ease-in-out infinite}',
+        '#agarmor-mini-pet{position:fixed;right:26px;bottom:64px;z-index:2147482990;cursor:grab;user-select:none;touch-action:none;display:none;flex-direction:column;align-items:center;justify-content:center;-webkit-app-region:no-drag;--ag-pet-accent:#8ec9ff}',
         '#agarmor-mini-pet.ag-on{display:flex}',
-        '#agarmor-mini-pet.ag-drag{cursor:grabbing;animation:none}',
-        '#agarmor-mini-pet img{width:100%;height:100%;object-fit:contain;pointer-events:none}',
+        '#agarmor-mini-pet.ag-drag{cursor:grabbing}',
+        '#agarmor-pet-sprite{width:100%;height:100%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));animation:agPetBob 2.8s ease-in-out infinite;transition:transform .2s ease,filter .25s ease}',
+        '#agarmor-mini-pet.ag-drag #agarmor-pet-sprite{animation:none}',
+        '#agarmor-mini-pet.ag-happy #agarmor-pet-sprite{filter:drop-shadow(0 0 14px var(--ag-pet-accent)) drop-shadow(0 8px 18px rgba(0,0,0,.45))}',
+        '#agarmor-pet-sprite img,#agarmor-pet-sprite svg{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}',
+        '#agarmor-pet-sprite svg{overflow:visible}',
         '@keyframes agPetBob{0%,100%{transform:translateY(0px)}50%{transform:translateY(-8px)}}',
         '@keyframes agPetPop{0%{transform:scale(1)}40%{transform:scale(1.22) rotate(-6deg)}70%{transform:scale(0.95) rotate(4deg)}100%{transform:scale(1) rotate(0)}}',
+        '@keyframes agPetBubbleIn{0%{opacity:0;transform:translate(-50%,6px) scale(.9)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}',
+        '@keyframes agPetFxFloat{0%{opacity:1;transform:translate(-50%,0) scale(.85)}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-46px) scale(1.25)}}',
+        '#agarmor-pet-bubble{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,0);min-width:108px;max-width:215px;padding:7px 10px;border-radius:12px;background:rgba(12,18,38,.92);border:1px solid var(--ag-pet-accent);box-shadow:0 10px 24px rgba(0,0,0,.5);color:#f0f6ff;font:500 11px/1.38 system-ui,"Segoe UI",sans-serif;text-align:center;word-wrap:break-word;white-space:normal;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}',
+        '#agarmor-pet-bubble.ag-show{opacity:1;visibility:visible;animation:agPetBubbleIn .22s ease}',
+        '#agarmor-pet-bubble::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ag-pet-accent)}',
+        '#agarmor-pet-bar{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:3px 4px;border-radius:999px;background:rgba(12,18,38,.88);border:1px solid rgba(147,183,255,.28);box-shadow:0 6px 16px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .18s ease;white-space:nowrap;backdrop-filter:blur(6px)}',
+        '#agarmor-mini-pet:hover #agarmor-pet-bar,#agarmor-mini-pet.ag-chat-open #agarmor-pet-bar,#agarmor-pet-bar:focus-within{opacity:1;pointer-events:auto}',
+        '.ag-pet-btn{border:none;border-radius:999px;padding:2px 6px;background:rgba(147,183,255,.14);color:#e6f0ff;font:600 10px/1.3 system-ui,"Segoe UI",sans-serif;cursor:pointer}',
+        '.ag-pet-btn:hover{background:var(--ag-pet-accent);color:#0b1020}',
+        '#agarmor-pet-chat{position:absolute;top:calc(100% + 32px);left:50%;transform:translateX(-50%);display:none;gap:4px;padding:4px 5px;border-radius:10px;background:rgba(12,18,38,.94);border:1px solid var(--ag-pet-accent);box-shadow:0 10px 24px rgba(0,0,0,.55);width:196px;z-index:2}',
+        '#agarmor-mini-pet.ag-chat-open #agarmor-pet-chat{display:flex}',
+        '#agarmor-pet-chat-inp{flex:1;min-width:0;border:none;outline:none;background:rgba(255,255,255,.07);color:#f0f6ff;border-radius:6px;padding:3px 6px;font:500 11px system-ui,"Segoe UI",sans-serif}',
+        '#agarmor-pet-chat-send{flex:none;border:none;border-radius:6px;padding:3px 7px;background:var(--ag-pet-accent);color:#0b1020;font:700 10.5px system-ui;cursor:pointer}',
+        '.ag-pet-fx{position:absolute;top:10%;left:50%;pointer-events:none;font-size:15px;line-height:1;animation:agPetFxFloat .95s ease-out forwards}',
+        '#agarmor-mini-pet .ag-pet-orbit{transform-box:fill-box;transform-origin:center;animation:agPetOrbit 14s linear infinite}',
+        '@keyframes agPetOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}',
+        '#agarmor-mini-pet .ag-pet-eyes-closed,#agarmor-mini-pet .ag-pet-mouth-smile,#agarmor-mini-pet .ag-pet-mouth-o{opacity:0}',
+        '#agarmor-mini-pet .ag-pet-eyes,#agarmor-mini-pet .ag-pet-eyes-closed,#agarmor-mini-pet .ag-pet-mouth,#agarmor-mini-pet .ag-pet-mouth-smile,#agarmor-mini-pet .ag-pet-mouth-o,#agarmor-mini-pet .ag-pet-blush{transition:opacity .14s ease,filter .14s ease}',
+        '#agarmor-mini-pet.ag-blink .ag-pet-eyes{opacity:0}',
+        '#agarmor-mini-pet.ag-blink .ag-pet-eyes-closed{opacity:1}',
+        '#agarmor-mini-pet.ag-smile .ag-pet-mouth-smile{opacity:1}',
+        '#agarmor-mini-pet.ag-smile .ag-pet-eyes{opacity:0}',
+        '#agarmor-mini-pet.ag-smile .ag-pet-eyes-closed{opacity:1}',
+        '#agarmor-mini-pet.ag-smile .ag-pet-mouth{opacity:0}',
+        '#agarmor-mini-pet.ag-smile .ag-pet-blush{filter:saturate(1.9) brightness(.9);opacity:.95}',
+        '#agarmor-mini-pet.ag-blowing .ag-pet-mouth-o{opacity:1}',
+        '#agarmor-mini-pet.ag-blowing .ag-pet-mouth,#agarmor-mini-pet.ag-blowing .ag-pet-mouth-smile{opacity:0}',
+        '#ag-pet-qring{position:absolute;right:-7px;bottom:-5px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;font:700 8px/1 system-ui,-apple-system,sans-serif;color:#f2fbff;text-shadow:0 1px 2px rgba(0,0,0,.6);background:conic-gradient(var(--q-color,#7ad7ff) var(--q-pct,100%),rgba(122,215,255,.18) 0);box-shadow:0 2px 8px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;z-index:5}',
+        '#ag-pet-qring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:rgba(14,20,34,.86)}',
+        '#ag-pet-qring::after{content:attr(data-pct);position:relative;z-index:1;letter-spacing:-.02em}',
+        '#ag-pet-qring:not([data-pct])::after{content:"--"}',
+        '@keyframes ag-rainbow-border{to{filter:hue-rotate(360deg)}}',
+        '#agarmor-pet-bubble.ag-rainbow::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:conic-gradient(#ff9bb3,#ffd18a,#b6f2a6,#7ad7ff,#c7a6ff,#ff9bb3);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.62;filter:hue-rotate(0deg);animation:ag-rainbow-border 9s linear infinite;pointer-events:none}',
+        '#agarmor-mini-pet[data-char="claude_ceo"] #agarmor-pet-sprite{filter:drop-shadow(0 0 9px rgba(244,196,107,.42)) drop-shadow(0 8px 18px rgba(0,0,0,.48))}',
+        '#agarmor-mini-pet[data-char="claude_ceo"].ag-smile #agarmor-pet-sprite,#agarmor-mini-pet[data-char="claude_ceo"]:hover #agarmor-pet-sprite{filter:drop-shadow(0 0 15px rgba(255,214,102,.72)) drop-shadow(0 8px 20px rgba(0,0,0,.5))}',
+        '#agarmor-mini-pet[data-char="claude_ceo"] #agarmor-pet-bubble{border-color:rgba(244,196,107,.75);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 14px rgba(244,196,107,.22)}',
+        '.ag-pet-soap-bubble{position:absolute;top:52%;left:52%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.92),rgba(190,235,255,.32) 48%,rgba(194,180,255,.22) 78%,rgba(255,255,255,.65));border:1px solid rgba(255,255,255,.78);box-shadow:inset 0 0 6px rgba(255,255,255,.55),0 2px 8px rgba(142,201,255,.35);animation:agSoapFloat var(--dur,2.8s) ease-out forwards}',
+        '@keyframes agSoapFloat{0%{transform:translate(-50%,-50%) scale(.28);opacity:0}12%{opacity:.92}55%{transform:translate(calc(-50% + var(--bx,18px)),calc(-50% - 34px)) scale(1);opacity:.82}86%{transform:translate(calc(-50% + var(--bx2,28px)),calc(-50% - 58px)) scale(1.12);opacity:.58}100%{transform:translate(calc(-50% + var(--bx2,34px)),calc(-50% - 72px)) scale(1.55);opacity:0}}',
         '#agarmor-theme-modal{position:fixed;inset:0;z-index:2147483051;display:none;align-items:center;justify-content:center;background:rgba(6,10,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-app-region:no-drag}',
         '#agarmor-theme-modal.ag-open{display:flex}',
         '#agarmor-theme-box{width:500px;max-width:92vw;max-height:84vh;overflow:auto;border-radius:16px;padding:16px 18px;background:rgba(15,23,44,.94);border:1px solid rgba(194,180,255,.34);box-shadow:0 20px 50px rgba(0,0,0,.6);color:#ecf2ff;font:12px/1.45 system-ui,"Segoe UI",sans-serif}',
@@ -943,7 +985,79 @@ export const badgeJs = (logoSrcUrl = '', {
   }
 
   const THEME_URL = 'http://127.0.0.1:${Number(port || 50100)}/__agarmor_theme'
-  const PET_ICONS = { cat: '🐱', fox: '🦊', ghost: '👻', bot: '🤖', star: '✨' }
+  const PET_ICONS = { cat: '🐱', fox: '🦊', ghost: '👻', bot: '🤖', star: '✨', bunny: '🐰', shiba: '🐕', panda: '🐼' }
+  const PET_SVGS = {
+    oxygen: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g class="ag-pet-orbit" fill="none" stroke="#8ec9ff" stroke-width="2"><ellipse cx="32" cy="32" rx="27" ry="11" transform="rotate(-22 32 32)"/><circle cx="57" cy="22" r="3" fill="#8ec9ff" stroke="none"/><circle cx="7" cy="42" r="2" fill="#8ec9ff" stroke="none"/></g><circle cx="32" cy="32" r="17" fill="#3B79B8"/><ellipse cx="26" cy="23" rx="6" ry="4" fill="#ffffff" opacity="0.35" transform="rotate(-20 26 23)"/><circle cx="11" cy="10" r="2" fill="none" stroke="#8ec9ff" stroke-width="1.5"/><circle cx="16" cy="6.5" r="1.4" fill="#8ec9ff"/><g class="ag-pet-blush" opacity="0.8"><ellipse cx="20.5" cy="35.5" rx="3.2" ry="1.9" fill="#ff9eb5"/><ellipse cx="43.5" cy="35.5" rx="3.2" ry="1.9" fill="#ff9eb5"/></g><g class="ag-pet-eyes"><circle cx="26" cy="30" r="2.6" fill="#10283d"/><circle cx="38" cy="30" r="2.6" fill="#10283d"/><circle cx="26.9" cy="29.1" r="0.9" fill="#ffffff"/><circle cx="38.9" cy="29.1" r="0.9" fill="#ffffff"/></g><g class="ag-pet-eyes-closed" opacity="0" fill="none" stroke="#10283d" stroke-width="2" stroke-linecap="round"><path d="M22.5 31 Q26 27.5 29.5 31"/><path d="M34.5 31 Q38 27.5 41.5 31"/></g><path class="ag-pet-mouth" d="M29 37 Q32 39 35 37" fill="none" stroke="#10283d" stroke-width="1.8" stroke-linecap="round"/><path class="ag-pet-mouth-smile" d="M27 36 Q32 44 37 36 Q32 38.5 27 36 Z" fill="#10283d" opacity="0"/><circle class="ag-pet-mouth-o" cx="32" cy="38" r="2.4" fill="none" stroke="#10283d" stroke-width="1.8" opacity="0"/></svg>',
+    carbon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g class="ag-pet-orbit" fill="none" stroke="#5a85ff" stroke-width="2"><ellipse cx="32" cy="32" rx="27" ry="11" transform="rotate(24 32 32)"/><circle cx="57" cy="43" r="3" fill="#5a85ff" stroke="none"/><circle cx="7" cy="21" r="2" fill="#5a85ff" stroke="none"/></g><circle cx="32" cy="32" r="17" fill="#e8c56b"/><ellipse cx="26" cy="23" rx="6" ry="4" fill="#ffffff" opacity="0.4" transform="rotate(-20 26 23)"/><g stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"><path d="M45 7 L52 15 L45 25 L38 15 Z" fill="#5a85ff"/><path d="M38 15 H52 M45 7 L42 15 L45 25 M45 7 L48 15" fill="none" stroke-width="1"/></g><path d="M14 9 L15 12 L18 13 L15 14 L14 17 L13 14 L10 13 L13 12 Z" fill="#ffffff" opacity="0.9"/><g class="ag-pet-blush" opacity="0.85"><ellipse cx="20.5" cy="35.5" rx="3.2" ry="1.9" fill="#ff8fa3"/><ellipse cx="43.5" cy="35.5" rx="3.2" ry="1.9" fill="#ff8fa3"/></g><g class="ag-pet-eyes"><circle cx="26" cy="30" r="2.6" fill="#4a3410"/><circle cx="38" cy="30" r="2.6" fill="#4a3410"/><circle cx="26.9" cy="29.1" r="0.9" fill="#ffffff"/><circle cx="38.9" cy="29.1" r="0.9" fill="#ffffff"/></g><g class="ag-pet-eyes-closed" opacity="0" fill="none" stroke="#4a3410" stroke-width="2" stroke-linecap="round"><path d="M22.5 31 Q26 27.5 29.5 31"/><path d="M34.5 31 Q38 27.5 41.5 31"/></g><path class="ag-pet-mouth" d="M29 37 Q32 39 35 37" fill="none" stroke="#4a3410" stroke-width="1.8" stroke-linecap="round"/><path class="ag-pet-mouth-smile" d="M27 36 Q32 44 37 36 Q32 38.5 27 36 Z" fill="#4a3410" opacity="0"/><circle class="ag-pet-mouth-o" cx="32" cy="38" r="2.4" fill="none" stroke="#4a3410" stroke-width="1.8" opacity="0"/></svg>',
+    neon: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g class="ag-pet-orbit" fill="none" stroke="#b48eff" stroke-width="2"><ellipse cx="32" cy="32" rx="27" ry="11" transform="rotate(-18 32 32)"/><circle cx="58" cy="24" r="3" fill="#b48eff" stroke="none"/><circle cx="6" cy="40" r="2" fill="#b48eff" stroke="none"/></g><circle cx="32" cy="32" r="17" fill="#ff6e8e"/><ellipse cx="26" cy="23" rx="6" ry="4" fill="#ffffff" opacity="0.4" transform="rotate(-20 26 23)"/><path d="M44 8 C45 13 47 15 52 16 C47 17 45 19 44 24 C43 19 41 17 36 16 C41 15 43 13 44 8 Z" fill="#ffd666" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/><circle cx="14" cy="12" r="1.6" fill="#b48eff"/><path d="M11 18 L11.8 20.2 L14 21 L11.8 21.8 L11 24 L10.2 21.8 L8 21 L10.2 20.2 Z" fill="#ffffff" opacity="0.9"/><g class="ag-pet-blush" opacity="0.85"><ellipse cx="20.5" cy="35.5" rx="3.2" ry="1.9" fill="#ffb3c2"/><ellipse cx="43.5" cy="35.5" rx="3.2" ry="1.9" fill="#ffb3c2"/></g><g class="ag-pet-eyes"><circle cx="26" cy="30" r="2.6" fill="#3d0f22"/><circle cx="38" cy="30" r="2.6" fill="#3d0f22"/><circle cx="26.9" cy="29.1" r="0.9" fill="#ffffff"/><circle cx="38.9" cy="29.1" r="0.9" fill="#ffffff"/></g><g class="ag-pet-eyes-closed" opacity="0" fill="none" stroke="#3d0f22" stroke-width="2" stroke-linecap="round"><path d="M22.5 31 Q26 27.5 29.5 31"/><path d="M34.5 31 Q38 27.5 41.5 31"/></g><path class="ag-pet-mouth" d="M29 37 Q32 39 35 37" fill="none" stroke="#3d0f22" stroke-width="1.8" stroke-linecap="round"/><path class="ag-pet-mouth-smile" d="M27 36 Q32 44 37 36 Q32 38.5 27 36 Z" fill="#3d0f22" opacity="0"/><circle class="ag-pet-mouth-o" cx="32" cy="38" r="2.4" fill="none" stroke="#3d0f22" stroke-width="1.8" opacity="0"/></svg>',
+    helium: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g class="ag-pet-orbit" fill="none" stroke="#ffd666" stroke-width="2"><ellipse cx="32" cy="32" rx="27" ry="11" transform="rotate(18 32 32)"/><circle cx="58" cy="40" r="3" fill="#ffd666" stroke="none"/><circle cx="6" cy="24" r="2" fill="#ffd666" stroke="none"/></g><circle cx="32" cy="32" r="17" fill="#7ad7ff"/><ellipse cx="26" cy="23" rx="6" ry="4" fill="#ffffff" opacity="0.45" transform="rotate(-20 26 23)"/><path d="M28 46 L36 46 L32 53 Z" fill="#ffd666" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round"/><path d="M32 53 C28 55 35 57 31 59 C29 60 30 62 32 62" fill="none" stroke="#ffd666" stroke-width="1.6" stroke-linecap="round"/><circle cx="13" cy="10" r="2" fill="none" stroke="#7ad7ff" stroke-width="1.5"/><circle cx="51" cy="10" r="1.5" fill="#ffd666"/><g class="ag-pet-blush" opacity="0.85"><ellipse cx="20.5" cy="35.5" rx="3.2" ry="1.9" fill="#ff9eb5"/><ellipse cx="43.5" cy="35.5" rx="3.2" ry="1.9" fill="#ff9eb5"/></g><g class="ag-pet-eyes"><circle cx="26" cy="30" r="2.6" fill="#173f57"/><circle cx="38" cy="30" r="2.6" fill="#173f57"/><circle cx="26.9" cy="29.1" r="0.9" fill="#ffffff"/><circle cx="38.9" cy="29.1" r="0.9" fill="#ffffff"/></g><g class="ag-pet-eyes-closed" opacity="0" fill="none" stroke="#173f57" stroke-width="2" stroke-linecap="round"><path d="M22.5 31 Q26 27.5 29.5 31"/><path d="M34.5 31 Q38 27.5 41.5 31"/></g><path class="ag-pet-mouth" d="M29 37 Q32 39 35 37" fill="none" stroke="#173f57" stroke-width="1.8" stroke-linecap="round"/><path class="ag-pet-mouth-smile" d="M27 36 Q32 44 37 36 Q32 38.5 27 36 Z" fill="#173f57" opacity="0"/><circle class="ag-pet-mouth-o" cx="32" cy="38" r="2.4" fill="none" stroke="#173f57" stroke-width="1.8" opacity="0"/></svg>',
+    claude: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g class="ag-pet-orbit"><ellipse cx="32" cy="33" rx="27" ry="10" fill="none" stroke="#ffb08a" stroke-width="2.4" transform="rotate(-16 32 33)"/><circle cx="56.5" cy="24" r="3.2" fill="#f4a261" stroke="#ffe8d6" stroke-width="1"/><circle cx="7.5" cy="42" r="2" fill="#ffe8d6"/><path d="M12 17 L12.9 20.1 L16 21 L12.9 21.9 L12 25 L11.1 21.9 L8 21 L11.1 20.1 Z" fill="#f4a261"/></g><path d="M22 43 Q32 39.5 42 43 L45.5 55.5 Q46 59.5 42 59.5 L22 59.5 Q18 59.5 18.5 55.5 Z" fill="#d97757"/><ellipse cx="32" cy="52" rx="7.5" ry="6.5" fill="#ffe8d6"/><path d="M26 44.5 Q32 48 38 44.5 Q36.5 47.5 32 47.5 Q27.5 47.5 26 44.5Z" fill="#ffe8d6"/><circle cx="32" cy="51" r="1.6" fill="#f4a261"/><ellipse cx="18.5" cy="50" rx="3" ry="5" fill="#d97757" transform="rotate(24 18.5 50)"/><ellipse cx="45.5" cy="50" rx="3" ry="5" fill="#d97757" transform="rotate(-24 45.5 50)"/><circle cx="17" cy="54" r="2.2" fill="#ffe8d6"/><circle cx="47" cy="54" r="2.2" fill="#ffe8d6"/><ellipse cx="25" cy="59.8" rx="4.5" ry="2" fill="#a85a44"/><ellipse cx="39" cy="59.8" rx="4.5" ry="2" fill="#a85a44"/><circle cx="32" cy="27" r="19" fill="#d97757"/><circle cx="17" cy="12" r="5.5" fill="#d97757"/><circle cx="47" cy="12" r="5.5" fill="#d97757"/><ellipse cx="15.5" cy="33" rx="4" ry="9" fill="#d97757"/><ellipse cx="48.5" cy="33" rx="4" ry="9" fill="#d97757"/><path d="M32 8.5 Q33 3.5 38 5 Q34.5 6.5 34 9.5Z" fill="#d97757"/><ellipse cx="32" cy="29" rx="13" ry="12" fill="#ffe8d6"/><path d="M19 25.5 C19.5 16 24.5 11 32 11 C39.5 11 44.5 16 45 25.5 C42.5 21 39.5 24 36.5 20.5 C34 24 30.5 20.5 27.5 23.8 C24.8 20.8 21.5 22 19 25.5Z" fill="#d97757"/><path d="M21 16.5 Q24 12.5 28 11.8" fill="none" stroke="#ffe8d6" stroke-width="2" stroke-linecap="round" opacity="0.75"/><g><ellipse cx="14.8" cy="11" rx="3.2" ry="1.9" fill="#f4a261" transform="rotate(-28 14.8 11)"/><ellipse cx="19.4" cy="11" rx="3.2" ry="1.9" fill="#f4a261" transform="rotate(28 19.4 11)"/><circle cx="17.1" cy="11.5" r="1.6" fill="#ffe8d6"/></g><path d="M47 6.5 C47.7 9.8 50.2 12.3 53.5 13 C50.2 13.7 47.7 16.2 47 19.5 C46.3 16.2 43.8 13.7 40.5 13 C43.8 12.3 46.3 9.8 47 6.5Z" fill="#f4a261" stroke="#ffe8d6" stroke-width="0.8"/><g class="ag-pet-eyes"><path d="M23.5 27.8 Q26.5 26.8 29.5 27.8" fill="none" stroke="#b85c3f" stroke-width="1.2" stroke-linecap="round"/><path d="M34.5 27.8 Q37.5 26.8 40.5 27.8" fill="none" stroke="#b85c3f" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="26.5" cy="31" rx="1.9" ry="2.9" fill="#40261a"/><ellipse cx="37.5" cy="31" rx="1.9" ry="2.9" fill="#40261a"/><circle cx="27.1" cy="30" r="0.8" fill="#ffffff"/><circle cx="38.1" cy="30" r="0.8" fill="#ffffff"/><circle cx="25.9" cy="32.2" r="0.45" fill="#ffffff"/><circle cx="36.9" cy="32.2" r="0.45" fill="#ffffff"/></g><g class="ag-pet-eyes-closed" opacity="0"><path d="M23.5 31 Q26.5 27.8 29.5 31" fill="none" stroke="#40261a" stroke-width="1.9" stroke-linecap="round"/><path d="M34.5 31 Q37.5 27.8 40.5 31" fill="none" stroke="#40261a" stroke-width="1.9" stroke-linecap="round"/></g><ellipse class="ag-pet-blush" cx="22.5" cy="35.5" rx="3" ry="1.7" fill="#f4a261" opacity="0.65" transform="rotate(-8 22.5 35.5)"/><ellipse class="ag-pet-blush" cx="41.5" cy="35.5" rx="3" ry="1.7" fill="#f4a261" opacity="0.65" transform="rotate(8 41.5 35.5)"/><path class="ag-pet-mouth" d="M29.6 36.6 Q32 38.2 34.4 36.6" fill="none" stroke="#8a4b2d" stroke-width="1.4" stroke-linecap="round"/><path class="ag-pet-mouth-smile" opacity="0" d="M28.2 35.6 Q32 41.4 35.8 35.6 Q32 37.3 28.2 35.6Z" fill="#7c3f2a"/><circle class="ag-pet-mouth-o" opacity="0" cx="32" cy="37.6" r="1.8" fill="#7c3f2a"/></svg>',
+    claude_ceo: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g class="ag-pet-orbit"><ellipse cx="32" cy="32" rx="27" ry="10.5" fill="none" stroke="#f4c46b" stroke-width="2" transform="rotate(-16 32 32)"/><circle cx="56.5" cy="23" r="3" fill="#ffd666" stroke="#f8fafc" stroke-width="1"/><circle cx="7.5" cy="41" r="2" fill="#f4c46b"/><path d="M11 15 L11.9 18.1 L15 19 L11.9 19.9 L11 23 L10.1 19.9 L7 19 L10.1 18.1 Z" fill="#ffd666"/></g><path d="M21 43 Q32 39.5 43 43 L46 57 Q46.5 60.5 43 60.5 L21 60.5 Q17.5 60.5 18 57 Z" fill="#1f2430"/><rect x="29" y="37" width="6" height="7" rx="2.5" fill="#ffe8d6"/><rect x="29" y="37" width="6" height="3" rx="1.5" fill="#f5c39a" opacity="0.8"/><ellipse cx="18.5" cy="51" rx="3" ry="5" fill="#1f2430" transform="rotate(20 18.5 51)"/><ellipse cx="45.5" cy="51" rx="3" ry="5" fill="#1f2430" transform="rotate(-20 45.5 51)"/><circle cx="17" cy="56.5" r="2.2" fill="#ffe8d6"/><circle cx="47" cy="56.5" r="2.2" fill="#ffe8d6"/><ellipse cx="24.5" cy="60.8" rx="4.6" ry="1.9" fill="#0f1219"/><ellipse cx="39.5" cy="60.8" rx="4.6" ry="1.9" fill="#0f1219"/><circle cx="32" cy="26" r="18.5" fill="#d97757"/><circle cx="16" cy="11.5" r="5.5" fill="#d97757"/><circle cx="48" cy="11.5" r="5.5" fill="#d97757"/><ellipse cx="15.8" cy="32" rx="3.8" ry="8" fill="#d97757"/><ellipse cx="48.2" cy="32" rx="3.8" ry="8" fill="#d97757"/><path d="M33 10 Q34 4 39 5 Q35.5 6.5 35 10.5 Z" fill="#d97757"/><ellipse cx="32" cy="28.5" rx="13.5" ry="12.5" fill="#ffe8d6"/><path d="M18.8 26 C19.2 16.5 24.2 11.5 32 11.5 C39.8 11.5 44.8 16.5 45.2 26 C42.8 21.8 39.5 24.2 36.8 20.8 C34.2 24.2 30.8 20.5 27.8 23.8 C25.2 20.8 21.2 22.2 18.8 26 Z" fill="#d97757"/><path d="M21.5 17 Q24.5 13 28.5 12.2" fill="none" stroke="#ffe8d6" stroke-width="2" stroke-linecap="round" opacity="0.75"/><g transform="rotate(-12 25 9)"><path d="M18 11 L19 5 L22.5 8.2 L25 4.2 L27.5 8.2 L31 5 L32 11 Z" fill="#ffd666" stroke="#f4c46b" stroke-width="0.9" stroke-linejoin="round"/><rect x="18.8" y="10.2" width="12.4" height="2.2" rx="1" fill="#ffd666" stroke="#f4c46b" stroke-width="0.6"/><circle cx="25" cy="8.6" r="1.1" fill="#d97757"/><circle cx="20.8" cy="9.3" r="0.8" fill="#1f2430"/><circle cx="29.2" cy="9.3" r="0.8" fill="#1f2430"/></g><path d="M47 4 L47.8 6.7 L50.5 7.5 L47.8 8.3 L47 11 L46.2 8.3 L43.5 7.5 L46.2 6.7 Z" fill="#ffd666"/><path d="M26.5 42.5 L37.5 42.5 L35 60.5 L29 60.5 Z" fill="#f8fafc"/><path d="M27.5 41.5 L32 46.5 L29 47.2 L26.2 43.8 Z" fill="#f8fafc" stroke="#cfd8e3" stroke-width="0.6" stroke-linejoin="round"/><path d="M36.5 41.5 L32 46.5 L35 47.2 L37.8 43.8 Z" fill="#f8fafc" stroke="#cfd8e3" stroke-width="0.6" stroke-linejoin="round"/><path d="M30.9 50.2 L33.1 50.2 L34.2 57.8 L32 60.2 L29.8 57.8 Z" fill="#d97757"/><path d="M30.3 46.8 L33.7 46.8 L33.1 50.2 L30.9 50.2 Z" fill="#d97757" stroke="#c2613f" stroke-width="0.5" stroke-linejoin="round"/><circle cx="32" cy="53.5" r="0.7" fill="#ffe8d6" opacity="0.85"/><circle cx="32" cy="56.5" r="0.6" fill="#ffe8d6" opacity="0.85"/><path d="M39.5 53 L44 54.8 L39.8 56.8 Z" fill="#ffd666"/><path d="M22.6 24.6 Q26 23.4 29.4 24.9" fill="none" stroke="#a84f35" stroke-width="1.3" stroke-linecap="round"/><path d="M34.6 24.9 Q38 23.4 41.4 24.6" fill="none" stroke="#a84f35" stroke-width="1.3" stroke-linecap="round"/><ellipse class="ag-pet-blush" cx="23.8" cy="36.5" rx="2.1" ry="1.3" fill="#f4a261" opacity="0.65"/><ellipse class="ag-pet-blush" cx="40.2" cy="36.5" rx="2.1" ry="1.3" fill="#f4a261" opacity="0.65"/><g class="ag-pet-eyes"><ellipse cx="26" cy="31.3" rx="1.8" ry="2.7" fill="#40261a"/><ellipse cx="38" cy="31.3" rx="1.8" ry="2.7" fill="#40261a"/><circle cx="26.7" cy="30.3" r="0.85" fill="#ffffff"/><circle cx="38.7" cy="30.3" r="0.85" fill="#ffffff"/><circle cx="25.4" cy="32.4" r="0.45" fill="#ffffff"/><circle cx="37.4" cy="32.4" r="0.45" fill="#ffffff"/></g><g class="ag-pet-eyes-closed" opacity="0" fill="none" stroke="#40261a" stroke-width="1.9" stroke-linecap="round"><path d="M22.8 31.3 Q26 28.2 29.2 31.3"/><path d="M34.8 31.3 Q38 28.2 41.2 31.3"/></g><path d="M32.2 34.2 Q33 35.2 32.2 36" fill="none" stroke="#e8a87c" stroke-width="1" stroke-linecap="round"/><path class="ag-pet-mouth" d="M29.7 37.4 Q32 38.9 34.3 37.4" fill="none" stroke="#8a4b2d" stroke-width="1.4" stroke-linecap="round"/><path class="ag-pet-mouth-smile" opacity="0" d="M28.4 36.9 Q32 40.2 35.6 36.9 Q32 38.4 28.4 36.9 Z" fill="#7c3f2a"/><circle class="ag-pet-mouth-o" opacity="0" cx="32" cy="38.2" r="1.8" fill="#7c3f2a"/><g fill="none" stroke="#f4c46b" stroke-width="1.7"><circle cx="26" cy="31" r="5.6"/><circle cx="38" cy="31" r="5.6"/><path d="M31.6 30.4 Q32 29.4 32.4 30.4" stroke-linecap="round"/><path d="M20.4 29.5 L17.8 27.8 M43.6 29.5 L46.2 27.8" stroke-width="1.4" stroke-linecap="round"/></g><path d="M23.2 28.2 L24.6 31.4 M35.2 28.2 L36.6 31.4" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/></svg>',
+  }
+  const PET_HANDOFF_LINES = {
+    toClaude: ['Đập tay nào! Claude-chan lên sóng đây~', 'Chuyển ca cho Claude-chan lo tiếp nhé!', 'High-five! Tới lượt Claude-chan tỏa sáng!'],
+    toGemini: ['Biến hình! Gemini-chan vào trận đây~', 'Triệu hồi nguyên tố Gemini-chan nha!', 'Đổi gió sang Gemini-chan siêu tốc nhé!'],
+    quotaLow: ['Pin còn dưới 25% rồi, giữ sức xíu nha~', 'Quota hơi mỏng rồi, tiết kiệm chút nhé!', 'Sắp cạn năng lượng rồi, nghỉ tay chút nha~'],
+    quotaOk: ['Năng lượng tràn đầy, quẩy tới bến luôn!', 'Quota khỏe re, chiến tiếp thôi nào~', 'Pin còn nhiều lắm, cứ thoải mái nha!'],
+  }
+  const playPetSfx = (kind) => {
+    try {
+      if (localStorage.getItem('agarmor-pet-sfx') === '0') return
+      const AC = window.AudioContext || window.webkitAudioContext
+      if (!AC) return
+      const ctx = playPetSfx._ctx || (playPetSfx._ctx = new AC())
+      if (ctx.state === 'suspended') { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}) }
+      const t0 = ctx.currentTime + 0.01
+      const table = {
+        pat: { dur: 0.22, notes: [659.25, 783.99] },
+        feed: { dur: 0.30, notes: [440.00, 554.37, 659.25] },
+        bubble: { dur: 0.18, notes: [880.00, 1174.66] },
+        switch: { dur: 0.20, notes: [523.25, 622.25] },
+        greet: { dur: 0.35, notes: [523.25, 659.25, 783.99, 1046.50] },
+      }
+      const cfg = table[kind] || table.pat
+      const step = cfg.notes.length > 1 ? Math.min(0.09, cfg.dur * 0.28) : 0
+      cfg.notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator()
+        const gain = ctx.createGain()
+        const start = t0 + i * step
+        const dur = Math.max(0.18, Math.min(0.35, cfg.dur - i * step * 0.35))
+        const peak = Math.min(0.055, Math.max(0.025, 0.045 - i * 0.004))
+        osc.type = i % 2 ? 'triangle' : 'sine'
+        osc.frequency.setValueAtTime(freq, start)
+        gain.gain.setValueAtTime(0.0001, start)
+        gain.gain.exponentialRampToValueAtTime(peak, start + 0.025)
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur)
+        osc.connect(gain); gain.connect(ctx.destination)
+        osc.start(start); osc.stop(start + dur + 0.02)
+      })
+    } catch (e) {}
+  }
+  const PET_NAMES = {
+    oxygen: 'Oxygen-chan (O)', carbon: 'Carbon-chan (C)', neon: 'Neon-chan (Ne)', helium: 'Helium-chan (He)', claude: 'Claude-chan', claude_ceo: 'Tổng tài Claude', auto: 'Auto (Gemini/Claude)',
+    bunny: 'Thỏ nhỏ', shiba: 'Shiba', panda: 'Gấu trúc', cat: 'Mèo nhỏ', fox: 'Cáo nhỏ', ghost: 'Ma nhỏ', bot: 'Robot mini', star: 'Sao lấp lánh',
+  }
+  const PET_ACCENTS = {
+    oxygen: '#8ec9ff', carbon: '#e8c56b', neon: '#ff6e8e', helium: '#7ad7ff', claude: '#d97757', claude_ceo: '#f4c46b',
+    bunny: '#ffb3c8', shiba: '#ffbd69', panda: '#b8e0d2', cat: '#c2b4ff', fox: '#ff9e7a', ghost: '#a6c4ff', bot: '#7ee8fa', star: '#ffd666',
+  }
+  const PET_LINES = {
+    pat: ['Hehe, sướng quá! 😊', 'Ê ê, xoa tiếp đi! 🥰', 'Đầu mình mềm lắm á! ✨', 'Ui da, dễ chịu ghê! 💖', 'Xoa nữa đi, thích quá! 😻'],
+    feed: ['Ngon quá đi mất! 😋', 'Cho thêm nữa nha! 🍓', 'Yum yum, tuyệt vời! 🍰', 'Bụng no căng rồi! 🥰', 'Món này mình mê lắm! 🧁'],
+    idle: ['Chơi với mình đi mà 🥺', 'Buồn quá à... 😿', 'Sao bỏ mình một mình? 💔', 'Hứ, dỗi đó nha! 😤', 'Nhìn mình đi này! 👀✨'],
+    greet: ['Chào bạn thân yêu! 👋💖', 'Hi hi, lâu mới gặp! 😊', 'Mình nhớ bạn lắm! 🥰', 'Đến chơi vui quá! 🎉', 'Chào chủ nhân nè! ✨'],
+    bubble: ['Phù... bong bóng bay lên nè! 🫧', 'Chạm thử coi nó nổ bốp không~ ✨', 'Một quả tròn xoe tặng bạn đó! 🫧', 'Ủa bong bóng bay cao quá trời~ ☁️', 'Thổi nữa nè, lấp lánh ghê chưa! 🫧'],
+    sleepy: ['Oáp... mắt díp lại xíu rồi nè~ 🥱', 'Đợi bạn mà mơ màng luôn á... 💤', 'Chớp mắt cái rồi tỉnh liền nè~ 🌙', 'Hơi buồn ngủ xíu thôi, vẫn trực nha~ 😪', 'Gục đầu nghỉ một tí cho ngoan nè~ 💤'],
+  }
+  const PET_CHAR_LINES = {
+    claude_ceo: {
+      pat: ['Hmph, ai cho em xoa đầu Tổng tài? ...Xoa thêm cái nữa đi.', 'Tóc anh rối rồi đấy, nhưng mà tay em ấm nên tạm tha.', 'Đừng có tưởng anh thích... chẳng qua là ngại từ chối thôi.'],
+      feed: ['Cà phê em pha à? Hơi ngọt... nhưng mà hợp khẩu vị anh.', 'Bánh này anh ăn hết nhé, em cấm được nhịn đói đấy.', 'Ngoan lắm, thưởng em ngồi cạnh bàn anh thêm mười phút.'],
+      idle: ['Này, bỏ qua Tổng tài ngồi đây là phạt hôn đấy nhé.', 'Anh rảnh quá rồi, em mau quay lại dỗ anh làm việc đi.', 'Cổ phiếu lên không bằng em liếc anh một cái đâu.'],
+      greet: ['Chào em, cả công ty này là của anh, còn anh là của em.', 'Tới đúng giờ lắm, hôm nay em chỉ cần ngoan thôi.', 'Ngồi xuống đi, có chuyện gì cứ để Tổng tài lo hết.'],
+      bubble: ['Bận ký hợp đồng trăm tỷ lắm... phù, bong bóng to chưa!', 'Đừng có nhìn, anh đang kiểm tra... áp suất khí quyển thôi.', 'Xì, vỡ rồi! Em đền anh cái bong bóng khác mau lên.'],
+    },
+  }
 
   const playIntroFx = (mode) => {
     try {
@@ -969,10 +1083,55 @@ export const badgeJs = (logoSrcUrl = '', {
 
   const ensureMiniPet = (t) => {
     try {
+      const readStats = () => {
+        try {
+          const s = JSON.parse(localStorage.getItem('agarmor-pet-stats') || 'null')
+          if (s && Number.isFinite(s.hunger) && Number.isFinite(s.affection)) return s
+        } catch {}
+        return { hunger: 75, affection: 60, ts: Date.now() }
+      }
+      const saveStats = (s) => {
+        s.hunger = Math.max(0, Math.min(100, Math.round(s.hunger)))
+        s.affection = Math.max(0, Math.min(100, Math.round(s.affection)))
+        s.ts = Date.now()
+        try { localStorage.setItem('agarmor-pet-stats', JSON.stringify(s)) } catch {}
+      }
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
+      const linePool = (kind) => {
+        const p = document.getElementById('agarmor-mini-pet')
+        const ch = p?.dataset?.char || ''
+        if (PET_CHAR_LINES[ch] && PET_CHAR_LINES[ch][kind]) return PET_CHAR_LINES[ch][kind]
+        return PET_LINES[kind] || PET_LINES.idle
+      }
       let pet = document.getElementById('agarmor-mini-pet')
       if (!pet) {
         pet = document.createElement('div')
         pet.id = 'agarmor-mini-pet'
+        const bubble = document.createElement('div')
+        bubble.id = 'agarmor-pet-bubble'
+        bubble.className = 'ag-rainbow'
+        const sprite = document.createElement('div')
+        sprite.id = 'agarmor-pet-sprite'
+        const qring = document.createElement('div')
+        qring.id = 'ag-pet-qring'
+        qring.title = 'Quota còn lại (bấm để xem chi tiết)'
+        const bar = document.createElement('div')
+        bar.id = 'agarmor-pet-bar'
+        bar.innerHTML = '<button class="ag-pet-btn" data-act="pat" type="button" title="Xoa đầu">🖐</button>' +
+          '<button class="ag-pet-btn" data-act="feed" type="button" title="Cho ăn">🍰</button>' +
+          '<button class="ag-pet-btn" data-act="bubble" type="button" title="Thổi bong bóng">🫧</button>' +
+          '<button class="ag-pet-btn" data-act="chat" type="button" title="Chat">💬</button>' +
+          '<button class="ag-pet-btn" data-act="sfx" type="button" title="Bật/tắt chuông gió">🔔</button>'
+        const chatBox = document.createElement('div')
+        chatBox.id = 'agarmor-pet-chat'
+        chatBox.innerHTML = '<input id="agarmor-pet-chat-inp" type="text" maxlength="160" placeholder="Nói chuyện với pet...">' +
+          '<button id="agarmor-pet-chat-send" type="button">Gửi</button>'
+        pet.appendChild(bubble)
+        pet.appendChild(sprite)
+        pet.appendChild(qring)
+        pet.appendChild(bar)
+        pet.appendChild(chatBox)
+
         try {
           const saved = JSON.parse(localStorage.getItem('agarmor-pet-pos') || 'null')
           if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
@@ -982,15 +1141,190 @@ export const badgeJs = (logoSrcUrl = '', {
             pet.style.bottom = 'auto'
           }
         } catch {}
+
+        let bubbleTimer = null
+        let happyTimer = null
+        let smileTimer = null
+        let blowTimer = null
+        const flashSmile = (ms = 1600) => {
+          pet.classList.add('ag-smile')
+          if (smileTimer) clearTimeout(smileTimer)
+          smileTimer = setTimeout(() => pet.classList.remove('ag-smile'), ms)
+        }
+        const doBlink = () => {
+          if (!pet.classList.contains('ag-on') || pet.classList.contains('ag-smile')) return
+          pet.classList.add('ag-blink')
+          setTimeout(() => {
+            pet.classList.remove('ag-blink')
+            if (Math.random() < 0.28) {
+              setTimeout(() => {
+                pet.classList.add('ag-blink')
+                setTimeout(() => pet.classList.remove('ag-blink'), 150)
+              }, 140)
+            }
+          }, 170)
+        }
+        const scheduleBlink = () => {
+          const wait = 3200 + Math.floor(Math.random() * 3200)
+          setTimeout(() => { doBlink(); scheduleBlink() }, wait)
+        }
+        scheduleBlink()
+        const blowBubbles = (withLine = false) => {
+          pet.classList.remove('ag-smile')
+          pet.classList.add('ag-blowing')
+          if (blowTimer) clearTimeout(blowTimer)
+          const count = 2 + Math.floor(Math.random() * 3)
+          for (let i = 0; i < count; i++) {
+            const b = document.createElement('span')
+            const szb = 9 + Math.floor(Math.random() * 11)
+            const dx = (Math.random() < 0.5 ? 1 : -1) * (8 + Math.floor(Math.random() * 20))
+            b.className = 'ag-pet-soap-bubble'
+            b.style.width = szb + 'px'
+            b.style.height = szb + 'px'
+            b.style.setProperty('--bx', dx + 'px')
+            b.style.setProperty('--bx2', Math.round(dx * 1.65) + 'px')
+            b.style.setProperty('--dur', (2.3 + Math.random() * 1.1).toFixed(2) + 's')
+            b.style.animationDelay = (i * 0.28) + 's'
+            pet.appendChild(b)
+            setTimeout(() => { try { b.remove() } catch {} }, 3800)
+          }
+          if (withLine) sayBubble(pick(linePool('bubble')), 4200)
+          playPetSfx('bubble')
+          blowTimer = setTimeout(() => pet.classList.remove('ag-blowing'), 1450)
+        }
+        setInterval(() => {
+          if (!pet.classList.contains('ag-on') || pet.classList.contains('ag-drag') || pet.classList.contains('ag-chat-open')) return
+          if (Math.random() < 0.65) blowBubbles(false)
+          else { doBlink(); flashSmile(1400) }
+        }, 21000)
+        const sayBubble = (text, ms = 4800) => {
+          bubble.textContent = String(text || '')
+          bubble.classList.remove('ag-show')
+          void bubble.offsetWidth
+          bubble.classList.add('ag-show')
+          if (bubbleTimer) clearTimeout(bubbleTimer)
+          if (ms > 0) bubbleTimer = setTimeout(() => bubble.classList.remove('ag-show'), ms)
+        }
+        const spawnFx = (glyph, count = 3) => {
+          for (let i = 0; i < count; i++) {
+            const fx = document.createElement('span')
+            fx.className = 'ag-pet-fx'
+            fx.textContent = glyph
+            fx.style.setProperty('--dx', ((Math.random() - 0.5) * 48).toFixed(0) + 'px')
+            fx.style.animationDelay = (i * 0.08) + 's'
+            pet.appendChild(fx)
+            setTimeout(() => { try { fx.remove() } catch {} }, 1100)
+          }
+        }
+        const bounce = (happy = true) => {
+          try {
+            sprite.animate(
+              [{ transform: 'scale(1)' }, { transform: 'scale(1.2) rotate(-6deg)' }, { transform: 'scale(0.95) rotate(5deg)' }, { transform: 'scale(1)' }],
+              { duration: 380 }
+            )
+          } catch {}
+          if (happy) {
+            pet.classList.add('ag-happy')
+            if (happyTimer) clearTimeout(happyTimer)
+            happyTimer = setTimeout(() => pet.classList.remove('ag-happy'), 1200)
+          }
+        }
+        const doPat = () => {
+          const st = readStats()
+          st.affection += 6
+          saveStats(st)
+          bounce(true)
+          flashSmile(1800)
+          playPetSfx('pat')
+          spawnFx('💖', 3)
+          sayBubble(pick(linePool('pat')) + ' (♥' + st.affection + ')')
+        }
+        const doFeed = () => {
+          const st = readStats()
+          st.hunger += 20
+          st.affection += 4
+          saveStats(st)
+          bounce(true)
+          flashSmile(1800)
+          playPetSfx('feed')
+          spawnFx(pick(['🍰', '🍓', '🧁', '✨']), 3)
+          sayBubble(pick(linePool('feed')) + ' (🍖' + st.hunger + ')')
+        }
+        const sendChat = () => {
+          const inp = chatBox.querySelector('#agarmor-pet-chat-inp')
+          const msg = String(inp?.value || '').trim()
+          if (!msg) return
+          inp.value = ''
+          const st = readStats()
+          st.affection += 2
+          saveStats(st)
+          bounce(true)
+          sayBubble('Đang suy nghĩ... 💭', 0)
+          const chKey = pet.dataset.char || 'cat'
+          const chName = PET_NAMES[chKey] || 'bé pet'
+          const mood = st.hunger < 30 ? 'hơi đói và làm nũng' : (st.affection > 70 ? 'rất yêu quý chủ nhân' : 'vui vẻ')
+          fetch(THEME_URL + '/pet-chat', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ character: chName, message: msg, mood, hunger: st.hunger, affection: st.affection }),
+          }).then((r) => r.json()).then((res) => {
+            if (res && res.reply) sayBubble(res.reply, 7500)
+            else sayBubble(pick(PET_LINES.idle), 4800)
+          }).catch(() => sayBubble('Mạng hơi lag, xoa đầu mình đi nha 🥺', 4800))
+        }
+
+        pet.addEventListener('click', (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest('.ag-pet-btn') : null
+          if (!btn) return
+          e.stopPropagation()
+          const act = btn.dataset.act
+          if (act === 'pat') doPat()
+          else if (act === 'feed') doFeed()
+          else if (act === 'bubble') blowBubbles(true)
+          else if (act === 'sfx') {
+            const on = localStorage.getItem('agarmor-pet-sfx') === '0'
+            try { localStorage.setItem('agarmor-pet-sfx', on ? '1' : '0') } catch {}
+            btn.textContent = on ? '🔔' : '🔇'
+            if (on) playPetSfx('greet')
+            sayBubble(on ? 'Đã bật chuông gió nhẹ~' : 'Đã tắt âm thanh pet.', 2600)
+          }
+          else if (act === 'chat') {
+            pet.classList.toggle('ag-chat-open')
+            if (pet.classList.contains('ag-chat-open')) {
+              setTimeout(() => { try { chatBox.querySelector('#agarmor-pet-chat-inp').focus() } catch {} }, 40)
+            }
+          }
+        })
+        chatBox.addEventListener('pointerdown', (e) => e.stopPropagation())
+        chatBox.querySelector('#agarmor-pet-chat-send').addEventListener('click', (e) => { e.stopPropagation(); sendChat() })
+        chatBox.querySelector('#agarmor-pet-chat-inp').addEventListener('keydown', (e) => {
+          e.stopPropagation()
+          if (e.key === 'Enter') sendChat()
+          if (e.key === 'Escape') pet.classList.remove('ag-chat-open')
+        })
+
         let drag = null
-        pet.addEventListener('pointerdown', (e) => {
+        let rubLastX = 0, rubScore = 0, rubAt = 0
+        sprite.addEventListener('pointermove', (e) => {
+          if (drag) return
+          const now = Date.now()
+          if (now - rubAt < 65) return
+          const dx = Math.abs(e.clientX - rubLastX)
+          rubLastX = e.clientX
+          rubAt = now
+          if (dx > 8 && dx < 60) {
+            rubScore += 1
+            if (rubScore >= 4) { rubScore = 0; doPat() }
+          }
+        })
+        sprite.addEventListener('pointerdown', (e) => {
           if (e.button !== 0) return
           const r = pet.getBoundingClientRect()
           drag = { x: e.clientX, y: e.clientY, l: r.left, t: r.top, moved: false }
           pet.classList.add('ag-drag')
-          try { pet.setPointerCapture(e.pointerId) } catch {}
+          try { sprite.setPointerCapture(e.pointerId) } catch {}
         })
-        pet.addEventListener('pointermove', (e) => {
+        sprite.addEventListener('pointermove', (e) => {
           if (!drag) return
           const dx = e.clientX - drag.x, dy = e.clientY - drag.y
           if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true
@@ -1010,28 +1344,105 @@ export const badgeJs = (logoSrcUrl = '', {
             const r = pet.getBoundingClientRect()
             try { localStorage.setItem('agarmor-pet-pos', JSON.stringify({ left: Math.round(r.left), top: Math.round(r.top) })) } catch {}
           } else {
-            try { pet.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22) rotate(-6deg)' }, { transform: 'scale(0.95) rotate(4deg)' }, { transform: 'scale(1)' }], { duration: 360 }) } catch {}
+            doPat()
           }
         }
-        pet.addEventListener('pointerup', endDrag)
-        pet.addEventListener('pointercancel', endDrag)
+        sprite.addEventListener('pointerup', endDrag)
+        sprite.addEventListener('pointercancel', endDrag)
+
+        const qringClick = () => {
+          const pct = Number(qring.dataset.rawPct)
+          if (!Number.isFinite(pct)) { sayBubble('Đang cập nhật quota từ tài khoản... ⏳', 3600); refreshQuota(); return }
+          const msg = pct < 25 ? pick(PET_HANDOFF_LINES.quotaLow) : (pct >= 60 ? pick(PET_HANDOFF_LINES.quotaOk) : 'Quota hiện ở mức ' + pct + '% nha.')
+          sayBubble('Quota còn ' + pct + '% · ' + msg, 5200)
+        }
+        qring.addEventListener('click', (e) => { e.stopPropagation(); qringClick() })
+        const refreshQuota = () => {
+          try {
+            fetch(THEME_URL.replace('/__agarmor_theme', '/__agarmor_models/usage'), { cache: 'no-store' })
+              .then((r) => r.json()).then((res) => {
+                const list = Array.isArray(res?.accounts) ? res.accounts : []
+                const hit = list.find((a) => a && Number.isFinite(Number(a.minRemainingPct ?? a.remainingPct)))
+                const pct = hit ? Math.max(0, Math.min(100, Math.round(Number(hit.minRemainingPct ?? hit.remainingPct)))) : NaN
+                if (!Number.isFinite(pct)) return
+                qring.dataset.rawPct = String(pct)
+                qring.dataset.pct = pct + '%'
+                qring.style.setProperty('--q-pct', pct + '%')
+                qring.style.setProperty('--q-color', pct < 25 ? '#ff6e8e' : (pct < 60 ? '#ffd666' : '#7ae582'))
+                qring.title = 'Quota còn ' + pct + '% (bấm để xem chi tiết)'
+              }).catch(() => {})
+          } catch {}
+        }
+        setTimeout(refreshQuota, 2500)
+        setInterval(refreshQuota, 90000)
+        const detectModelPet = () => {
+          try {
+            const btn = document.querySelector('[data-testid*="model"], button[aria-haspopup="menu"], .model-selector')
+            const txt = String(btn?.textContent || '').toLowerCase()
+            if (/claude|sonnet|opus/.test(txt)) return 'claude'
+            if (/carbon/.test(txt)) return 'carbon'
+            if (/neon/.test(txt)) return 'neon'
+            if (/helium/.test(txt)) return 'helium'
+            if (/oxygen|gemini|hydrogen/.test(txt)) return 'oxygen'
+          } catch {}
+          return 'oxygen'
+        }
+        const applySprite = (chKey) => {
+          const sp = pet.querySelector('#agarmor-pet-sprite')
+          pet.style.setProperty('--ag-pet-accent', PET_ACCENTS[chKey] || '#8ec9ff')
+          pet.dataset.char = chKey
+          sp.textContent = ''
+          if (PET_SVGS[chKey]) sp.innerHTML = PET_SVGS[chKey]
+          else sp.textContent = PET_ICONS[chKey] || '🐱'
+        }
+        setInterval(() => {
+          if (!pet.classList.contains('ag-on') || pet.dataset.autoMode !== '1') return
+          const nextCh = detectModelPet()
+          if (nextCh && nextCh !== pet.dataset.char) {
+            const wasClaude = pet.dataset.char === 'claude' || pet.dataset.char === 'claude_ceo'
+            const isClaude = nextCh === 'claude' || nextCh === 'claude_ceo'
+            applySprite(nextCh)
+            bounce(true); flashSmile(1800); playPetSfx('switch')
+            if (isClaude && !wasClaude) sayBubble(pick(PET_HANDOFF_LINES.toClaude), 4800)
+            else if (!isClaude && wasClaude) sayBubble(pick(PET_HANDOFF_LINES.toGemini), 4800)
+          }
+        }, 4000)
+        setTimeout(() => { if (pet.classList.contains('ag-on')) { flashSmile(2000); playPetSfx('greet'); sayBubble(pick(linePool('greet')), 4500) } }, 1400)
+        setInterval(() => {
+          if (!pet.classList.contains('ag-on') || pet.classList.contains('ag-chat-open')) return
+          const st = readStats()
+          if (st.hunger > 0) { st.hunger -= 2; saveStats(st) }
+          if (st.hunger < 30) sayBubble('Bụng mình đói meo rồi... cho mình ăn đi 🥺🍰', 5500)
+          else if (Math.random() < 0.3) { doBlink(); sayBubble(pick(linePool('sleepy')), 4800) }
+          else if (Math.random() < 0.3) blowBubbles(true)
+          else sayBubble(pick(linePool('idle')), 4800)
+        }, 55000)
+
         document.documentElement.appendChild(pet)
       }
       if (!t || !t.enabled || !t.petEnabled) { pet.classList.remove('ag-on'); return }
-      const sz = Math.max(40, Math.min(180, Number(t.petSize || 72)))
+      const sprite = pet.querySelector('#agarmor-pet-sprite')
+      const sz = Math.max(44, Math.min(180, Number(t.petSize || 76)))
+      const rawCh = t.petChar || 'auto'
+      const ch = rawCh === 'auto' ? 'oxygen' : rawCh
+      pet.dataset.autoMode = rawCh === 'auto' ? '1' : '0'
       pet.style.width = sz + 'px'
       pet.style.height = sz + 'px'
-      pet.style.fontSize = Math.round(sz * 0.68) + 'px'
-      const sig = (t.petMode || 'builtin') + ':' + (t.petFile || '') + ':' + (t.petChar || 'cat')
+      pet.style.setProperty('--ag-pet-accent', PET_ACCENTS[ch] || '#8ec9ff')
+      pet.dataset.char = ch
+      sprite.style.fontSize = Math.round(sz * 0.68) + 'px'
+      const sig = (t.petMode || 'builtin') + ':' + (t.petFile || '') + ':' + rawCh
       if (pet.dataset.sig !== sig) {
         pet.dataset.sig = sig
-        pet.textContent = ''
+        sprite.textContent = ''
         if (t.petMode === 'file' && t.petFile) {
           const img = document.createElement('img')
           img.src = THEME_URL + '/media/' + encodeURIComponent(t.petFile) + '?v=' + Date.now()
-          pet.appendChild(img)
+          sprite.appendChild(img)
+        } else if (PET_SVGS[ch]) {
+          sprite.innerHTML = PET_SVGS[ch]
         } else {
-          pet.textContent = PET_ICONS[t.petChar] || '🐱'
+          sprite.textContent = PET_ICONS[ch] || '🐱'
         }
       }
       pet.classList.add('ag-on')
@@ -1102,7 +1513,7 @@ export const badgeJs = (logoSrcUrl = '', {
           '  <hr style="border:none;border-top:1px solid rgba(147,183,255,.16);margin:10px 0">',
           '  <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer"><input id="ag-t-peton" type="checkbox"> <b>Bật Pet nhân vật nhỏ mini (kéo thả được)</b></label>',
           '  <div class="ag-m-row">',
-          '    <div><label class="ag-m-lbl">Nhân vật có sẵn</label><select id="ag-t-petchar" class="ag-m-sel"><option value="cat">🐱 Mèo</option><option value="fox">🦊 Cáo</option><option value="ghost">👻 Ma nhỏ</option><option value="bot">🤖 Robot</option><option value="star">✨ Sao lấp lánh</option></select></div>',
+          '    <div><label class="ag-m-lbl">Nhân vật có sẵn (Element & Pet)</label><select id="ag-t-petchar" class="ag-m-sel"><option value="auto">🔄 Auto (tự đổi Gemini-chan / Claude-chan)</option><option value="oxygen">🫧 Oxygen-chan (O)</option><option value="carbon">💎 Carbon-chan (C)</option><option value="neon">✨ Neon-chan (Ne)</option><option value="helium">🎈 Helium-chan (He)</option><option value="claude">🎀 Claude-chan</option><option value="claude_ceo">👑 Tổng tài Claude</option><option value="bunny">🐰 Thỏ nhỏ</option><option value="shiba">🐕 Shiba</option><option value="panda">🐼 Gấu trúc</option><option value="cat">🐱 Mèo</option><option value="fox">🦊 Cáo</option><option value="ghost">👻 Ma nhỏ</option><option value="bot">🤖 Robot</option><option value="star">✨ Sao lấp lánh</option></select></div>',
           '    <div><label class="ag-m-lbl">Hoặc tải ảnh/GIF Pet riêng</label><input id="ag-t-petfile" type="file" accept="image/png,image/gif,image/webp,image/jpeg" class="ag-m-inp"></div>',
           '  </div>',
           '  <div style="margin-bottom:8px"><label class="ag-m-lbl">Kích thước Pet (<span id="ag-t-szv">72</span>px)</label><input id="ag-t-sz" type="range" min="40" max="160" step="4" style="width:100%"></div>',

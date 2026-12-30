@@ -318,6 +318,34 @@ function postCloudCodeRpc(upstreamBase, rpcPath, token, payloadObj = {}) {
   })
 }
 
+async function callGeminiPetChat(upstreamBase, token, { character, message, mood, hunger, affection }) {
+  const clamp = (v) => Math.max(0, Math.min(100, Number(v) || 0))
+  const text = (v, fb = '') => String(v ?? fb).replace(/\s+/g, ' ').trim()
+  const pet = text(character, 'bé pet').slice(0, 80)
+  const feeling = text(mood, 'vui vẻ').slice(0, 60)
+  const userMsg = text(message, 'Chào bạn!').slice(0, 200)
+  let project = liveProjectId
+  if (!project) {
+    const lc = await postCloudCodeRpc(upstreamBase, '/v1internal:loadCodeAssist', token, { metadata: { ideType: 'ANTIGRAVITY' } }).catch(() => null)
+    if (lc?.status === 200 && lc.data?.cloudaicompanionProject) project = String(lc.data.cloudaicompanionProject)
+  }
+  const sys = `Bạn là ${pet}, một thú cưng ảo siêu dễ thương sống trong góc IDE. Trả lời chủ nhân bằng tiếng Việt thật ngắn (1-2 câu), đáng yêu, hơi làm nũng. Tâm trạng: ${feeling}, độ no: ${clamp(hunger)}/100, độ thân thiết: ${clamp(affection)}/100.`
+  const payload = {
+    ...(project ? { project } : {}),
+    model: 'gemini-2.5-flash-lite',
+    request: {
+      systemInstruction: { parts: [{ text: sys }] },
+      contents: [{ role: 'user', parts: [{ text: userMsg }] }],
+      generationConfig: { temperature: 0.9, topP: 0.9, maxOutputTokens: 96 },
+    },
+  }
+  const r = await postCloudCodeRpc(upstreamBase, '/v1internal:generateContent', token, payload)
+  const cand = r?.data?.response?.candidates?.[0] || r?.data?.candidates?.[0]
+  const reply = (cand?.content?.parts || []).map((p) => (typeof p?.text === 'string' ? p.text : '')).join('').trim()
+  if (!reply) throw new Error('empty-reply status=' + (r?.status || 0))
+  return reply
+}
+
 async function fetchUpstreamModelsUsage(upstreamBase, token) {
   let project = liveProjectId
   if (!project) {
@@ -1138,6 +1166,31 @@ export function createDivertServer(cfg, opts = {}) {
           if (out.ok) say('CUSTOM-THEME uploaded ' + out.filename)
           res.writeHead(out.ok ? 200 : 400, { ...cors, 'content-type': 'application/json; charset=utf-8' })
           return res.end(JSON.stringify(out))
+        }
+        if (pathname === '/__agarmor_theme/pet-chat') {
+          const fallbackLines = [
+            'Mình đang lắng nghe bạn nè! Xoa đầu mình chút đi 🥺',
+            'Hehe dễ thương quá, mình thích nói chuyện với bạn lắm ✨',
+            'Cho mình miếng bánh đi rồi mình kể chuyện tiếp nha 🍰',
+            'Ở bên bạn code vui ghê luôn á 💖',
+          ]
+          const fallback = fallbackLines[Math.floor(Math.random() * fallbackLines.length)]
+          const poolAcc = pickGeminiPoolToken(cfg, 'gemini-2.5-flash-lite')
+          const tok = String(poolAcc?.apiKey || liveAuthCache.token || '').trim()
+          if (!tok) {
+            res.writeHead(200, { ...cors, 'content-type': 'application/json; charset=utf-8' })
+            return res.end(JSON.stringify({ ok: true, reply: fallback, fallback: true }))
+          }
+          try {
+            const reply = await callGeminiPetChat(cfg.divert.upstream, tok, bodyJson || {})
+            say('PET-CHAT ok len=' + reply.length)
+            res.writeHead(200, { ...cors, 'content-type': 'application/json; charset=utf-8' })
+            return res.end(JSON.stringify({ ok: true, reply }))
+          } catch (e) {
+            say('PET-CHAT fallback: ' + e.message)
+            res.writeHead(200, { ...cors, 'content-type': 'application/json; charset=utf-8' })
+            return res.end(JSON.stringify({ ok: true, reply: fallback, fallback: true }))
+          }
         }
         const saved = saveCustomTheme(cfg, bodyJson)
         say('CUSTOM-THEME saved enabled=' + (saved.enabled ? 1 : 0))

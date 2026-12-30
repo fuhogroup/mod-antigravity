@@ -88,7 +88,7 @@ test('comfortaa UI font & rounded corners: injects @font-face, preserves monospa
   assert.match(mainOut, /topClip/)
   assert.match(mainOut, /_agFrameX/)
   assert.match(mainOut, /__AGARMOR_RSZ__:start:/)
-  assert.match(mainOut, /agarmor-badge v39/)
+  assert.match(mainOut, /agarmor-badge v43/)
 })
 
 test('steps analogue widget: injects top-right draggable frosted steps card and connect-src CSP only when steps=true', () => {
